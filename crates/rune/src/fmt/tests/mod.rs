@@ -1969,3 +1969,25 @@ fn whitespace_inside_a_token_pair() {
         "#
     );
 }
+
+#[test]
+fn line_comment_before_object_colon() {
+    assert_format!(
+        r#"
+        fn main() {
+            #{ a, b
+        // Zq
+        : a }
+        }
+        "#,
+        r#"
+        fn main() {
+            #{
+                a,
+                b: a,
+                // Zq
+            }
+        }
+        "#
+    );
+}

@@ -2182,6 +2182,9 @@ fn step<'a>(fmt: &mut Formatter<'a>, cx: &mut Cx<'a>, step: Step<'a>) -> Result<
 
             if !matches!(buf.stream().peek(), object_key!()) {
                 if loose {
+                    // A comment which was skipped before a `:` is still
+                    // pending, it has to stay inside of the object.
+                    fmt.comments(Line)?;
                     fmt.nl(1)?;
                     fmt.indent(-1)?;
                 } else if comma.ignore(fmt)? {
