@@ -6193,6 +6193,12 @@ fn reorder(
                 break;
             }
 
+            // In a permutation, the value at `b` is not `b` here. If it is, or
+            // if `b` does not exist, a swap panics or never ends.
+            if order.get(b).is_none_or(|&c| c == b) {
+                return Err(compile::Error::msg(span, "Order is not a permutation"));
+            }
+
             order.swap(a, b);
 
             let (Some(a), Some(b)) = (base.checked_add(a), base.checked_add(b)) else {
